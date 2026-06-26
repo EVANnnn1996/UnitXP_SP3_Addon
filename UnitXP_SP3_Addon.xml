@@ -38,7 +38,7 @@
 						</Anchor>
 					</Anchors>
 				</Texture>
-				<FontString inherits="GameFontNormal" text="UnitXP Service Pack 3">
+				<FontString name="xpsp3_fontString_title" inherits="GameFontNormal" text="UnitXP Service Pack 3">
 					<Anchors>
 						<Anchor point="TOP" relativeTo="xpsp3_title_texture">
 							<Offset>
@@ -47,7 +47,7 @@
 						</Anchor>
 					</Anchors>
 				</FontString>
-				<FontString inherits="GameFontNormal" text="FPS Cap:" justifyH="LEFT" justifyV="TOP">
+				<FontString name="xpsp3_fontString_FPScap" inherits="GameFontNormal" text="FPS Cap:" justifyH="LEFT" justifyV="TOP">
 					<Size x="200" y="440" />
 					<Anchors>
 						<Anchor point="TOPLEFT" relativeTo="xpsp3Frame">
@@ -57,7 +57,7 @@
 						</Anchor>
 					</Anchors>
 				</FontString>
-				<FontString inherits="GameFontNormal" text="Background:" justifyH="LEFT" justifyV="TOP">
+				<FontString name="xpsp3_fontString_backgroundFPScap" inherits="GameFontNormal" text="Background:" justifyH="LEFT" justifyV="TOP">
 					<Size x="200" y="440" />
 					<Anchors>
 						<Anchor point="TOPLEFT" relativeTo="xpsp3Frame">
@@ -97,7 +97,7 @@
 						</Anchor>
 					</Anchors>
 				</FontString>
-				<FontString inherits="GameFontNormal" text="Targeting functions could be accessed via Key Bindings Menu" justifyH="CENTER" justifyV="TOP">
+				<FontString name="xpsp3_fontString_targetingHint" inherits="GameFontNormal" text="Targeting functions could be accessed via Key Bindings Menu" justifyH="CENTER" justifyV="TOP">
 					<Size x="550" y="430" />
 					<Anchors>
 						<Anchor point="TOPLEFT" relativeTo="xpsp3Frame">
@@ -154,14 +154,14 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Show Minimap Button");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Show Minimap Button"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Toggle visibility of the minimap button");
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Toggle visibility of the minimap button"));
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -179,14 +179,14 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Proper Nameplates Occlusion");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Proper Nameplates Occlusion"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Nameplates would also check camera's line of sight in addition to distance");
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Nameplates would also check camera's line of sight in addition to distance"));
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -204,15 +204,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Prioritize Target Nameplate");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Prioritize Target Nameplate"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Other nameplates would disappear when a target is selected");
-				xpsp3tooltip:AddLine("Need Proper Nameplates Occlusion to be also enabled",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Other nameplates would disappear when a target is selected"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Need Proper Nameplates Occlusion to be also enabled"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -230,15 +230,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Prioritize Marked Nameplate");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Prioritize Marked Nameplate"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Other nameplates would disappear when some nameplates are raid-marked");
-				xpsp3tooltip:AddLine("Need Proper Nameplates Occlusion to be also enabled",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Other nameplates would disappear when some nameplates are raid-marked"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Need Proper Nameplates Occlusion to be also enabled"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -256,15 +256,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Hide Healthy Nameplates");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Hide Healthy Nameplates"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Aside from prioritized nameplates, only those in-combat/damaged/PvP-flagged nameplates would be shown");
-				xpsp3tooltip:AddLine("Need Proper Nameplates Occlusion to be also enabled",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Aside from prioritized nameplates, only those in-combat/damaged/PvP-flagged nameplates would be shown"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Need Proper Nameplates Occlusion to be also enabled"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -282,15 +282,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Hide Critter Nameplates");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Hide Critter Nameplates"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Aside from prioritized nameplates, only those in-combat critters would have nameplates");
-				xpsp3tooltip:AddLine("Need Proper Nameplates Occlusion to be also enabled",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Aside from prioritized nameplates, only those in-combat critters would have nameplates"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Need Proper Nameplates Occlusion to be also enabled"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -308,15 +308,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Show In-combat Nameplates Nearby");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Show In-combat Nameplates Nearby"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("In-combat nameplates in small range would be shown regardless of occlusion");
-				xpsp3tooltip:AddLine("Need Proper Nameplates Occlusion to be also enabled",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("In-combat nameplates in small range would be shown regardless of occlusion"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Need Proper Nameplates Occlusion to be also enabled"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -334,15 +334,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            getglobal(this:GetName().."Text"):SetText("Taskbar Notification");
+            getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Taskbar Notification"));
           </OnLoad>
 					<OnClick>
 						UnitXP_SP3_UI_OnClick(this);
 					</OnClick>
 					<OnEnter>
             xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            xpsp3tooltip:SetText("Flash operating system's taskbar icon when the game requires attention");
-			xpsp3tooltip:AddLine("When the game is in background/minimized",1,1,1);
+            xpsp3tooltip:SetText(UnitXP_SP3_L("Flash operating system's taskbar icon when the game requires attention"));
+			xpsp3tooltip:AddLine(UnitXP_SP3_L("When the game is in background/minimized"),1,1,1);
             xpsp3tooltip:Show();
           </OnEnter>
 					<OnLeave>
@@ -360,15 +360,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-						getglobal(this:GetName().."Text"):SetText("System Sound Notification");
+						getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("System Sound Notification"));
         			</OnLoad>
 					<OnClick>
 						UnitXP_SP3_UI_OnClick(this);
 					</OnClick>
 					<OnEnter>
             			xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            			xpsp3tooltip:SetText("Play operating system's default sound when the game requires attention");
-						xpsp3tooltip:AddLine("When the game is in background/minimized",1,1,1);
+            			xpsp3tooltip:SetText(UnitXP_SP3_L("Play operating system's default sound when the game requires attention"));
+						xpsp3tooltip:AddLine(UnitXP_SP3_L("When the game is in background/minimized"),1,1,1);
             			xpsp3tooltip:Show();
         			</OnEnter>
 					<OnLeave>
@@ -386,15 +386,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            getglobal(this:GetName().."Text"):SetText("Perfect Screenshot");
+            getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Perfect Screenshot"));
           </OnLoad>
 					<OnClick>
 						UnitXP_SP3_UI_OnClick(this);
 					</OnClick>
 					<OnEnter>
             xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            xpsp3tooltip:SetText("Generate PNG screenshot");
-			xpsp3tooltip:AddLine("In-game screenshots would be in larger PNG files instead of JPEG files",1,1,1);
+            xpsp3tooltip:SetText(UnitXP_SP3_L("Generate PNG screenshot"));
+			xpsp3tooltip:AddLine(UnitXP_SP3_L("In-game screenshots would be in larger PNG files instead of JPEG files"),1,1,1);
             xpsp3tooltip:Show();
           </OnEnter>
 					<OnLeave>
@@ -412,14 +412,14 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Pin Camera Height");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Pin Camera Height"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Camera would keep its height during shapeshifting");
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Camera would keep its height during shapeshifting"));
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -437,15 +437,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Disable Rain");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Disable Rain"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("This would fix FPS-drop at the cost of losing raining particles");
-				xpsp3tooltip:AddLine("Toggling the switch would influence the next weather event but not the current one",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("This would fix FPS-drop at the cost of losing raining particles"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Toggling the switch would influence the next weather event but not the current one"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -463,15 +463,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Anti-aliased Combat Text");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Anti-aliased Combat Text"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Alternative style for floating combat text");
-				xpsp3tooltip:AddLine("It requires d3dx9_43.dll which is from DirectX End-User Runtimes",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Alternative style for floating combat text"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("It requires d3dx9_43.dll which is from DirectX End-User Runtimes"),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -489,15 +489,15 @@
 				</Anchors>
 				<Scripts>
 					<OnLoad>
-            	getglobal(this:GetName().."Text"):SetText("Hide EXP Text");
+            	getglobal(this:GetName().."Text"):SetText(UnitXP_SP3_L("Hide EXP Text"));
           		</OnLoad>
 					<OnClick>
 					UnitXP_SP3_UI_OnClick(this);
 				</OnClick>
 					<OnEnter>
             	xpsp3tooltip:SetOwner(this, "ANCHOR_RIGHT");
-            	xpsp3tooltip:SetText("Don't show that purple message when gaining experience point");
-				xpsp3tooltip:AddLine("Some people don't like it...",1,1,1);
+            	xpsp3tooltip:SetText(UnitXP_SP3_L("Don't show that purple message when gaining experience point"));
+				xpsp3tooltip:AddLine(UnitXP_SP3_L("Some people don't like it..."),1,1,1);
             	xpsp3tooltip:Show();
           		</OnEnter>
 					<OnLeave>
@@ -539,8 +539,8 @@
 				<Scripts>
 					<OnEditFocusGained>
            			xpsp3tooltip:SetOwner(this, "ANCHOR_LEFT");
-           			xpsp3tooltip:SetText("Adjust combat text font size");
-					xpsp3tooltip:AddLine("Range from 10 to 99. Press Enter to confirm",1,1,1);
+           			xpsp3tooltip:SetText(UnitXP_SP3_L("Adjust combat text font size"));
+					xpsp3tooltip:AddLine(UnitXP_SP3_L("Range from 10 to 99. Press Enter to confirm"),1,1,1);
            			xpsp3tooltip:Show();
        			</OnEditFocusGained>
 					<OnEditFocusLost>
@@ -586,8 +586,8 @@
 				<Scripts>
 					<OnEditFocusGained>
            			xpsp3tooltip:SetOwner(this, "ANCHOR_LEFT");
-           			xpsp3tooltip:SetText("Raise or lower combat text on enemies");
-					xpsp3tooltip:AddLine("Range from 0 to 256. Press Enter to confirm",1,1,1);
+           			xpsp3tooltip:SetText(UnitXP_SP3_L("Raise or lower combat text on enemies"));
+					xpsp3tooltip:AddLine(UnitXP_SP3_L("Range from 0 to 256. Press Enter to confirm"),1,1,1);
            			xpsp3tooltip:Show();
        			</OnEditFocusGained>
 					<OnEditFocusLost>
@@ -633,8 +633,8 @@
 				<Scripts>
 					<OnEditFocusGained>
            			xpsp3tooltip:SetOwner(this, "ANCHOR_LEFT");
-           			xpsp3tooltip:SetText("Change the font of combat text");
-					xpsp3tooltip:AddLine("Input a font name in operating system. Press Enter to confirm",1,1,1);
+           			xpsp3tooltip:SetText(UnitXP_SP3_L("Change the font of combat text"));
+					xpsp3tooltip:AddLine(UnitXP_SP3_L("Input a font name in operating system. Press Enter to confirm"),1,1,1);
            			xpsp3tooltip:Show();
        			</OnEditFocusGained>
 					<OnEditFocusLost>
@@ -680,8 +680,8 @@
 				<Scripts>
 					<OnEditFocusGained>
            			xpsp3tooltip:SetOwner(this, "ANCHOR_LEFT");
-           			xpsp3tooltip:SetText("Limit frames-per-second to the specific value");
-					xpsp3tooltip:AddLine("Zero means no limit. Press Enter to confirm",1,1,1);
+           			xpsp3tooltip:SetText(UnitXP_SP3_L("Limit frames-per-second to the specific value"));
+					xpsp3tooltip:AddLine(UnitXP_SP3_L("Zero means no limit. Press Enter to confirm"),1,1,1);
            			xpsp3tooltip:Show();
        			</OnEditFocusGained>
 					<OnEditFocusLost>
@@ -727,8 +727,8 @@
 				<Scripts>
 					<OnEditFocusGained>
            			xpsp3tooltip:SetOwner(this, "ANCHOR_LEFT");
-           			xpsp3tooltip:SetText("Limit background-frames-per-second to the specific value");
-					xpsp3tooltip:AddLine("Zero means no limit. Press Enter to confirm",1,1,1);
+           			xpsp3tooltip:SetText(UnitXP_SP3_L("Limit background-frames-per-second to the specific value"));
+					xpsp3tooltip:AddLine(UnitXP_SP3_L("Zero means no limit. Press Enter to confirm"),1,1,1);
            			xpsp3tooltip:Show();
        			</OnEditFocusGained>
 					<OnEditFocusLost>

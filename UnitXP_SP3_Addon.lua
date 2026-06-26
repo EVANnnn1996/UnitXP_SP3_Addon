@@ -6,6 +6,104 @@
 UnitXP_SP3_Addon = nil; -- It's a SavedVariable, not local
 UnitXP_SP3_Icon = nil; -- It's a SavedVariable, not local
 
+-- Localization: translations for non-English clients. English is the default fallback.
+local UnitXP_SP3_locales = {};
+UnitXP_SP3_locales["zhCN"] = {
+    -- Bindings
+    ["UnitXP SP3 Targeting Functions"] = "UnitXP SP3 目标选择",
+    ["Nearest Enemy"] = "最近的敌人",
+    ["The enemy with most HP"] = "血量最高的敌人",
+    ["World Boss"] = "世界 Boss",
+    ["Next Target Marker"] = "下一个标记目标",
+    ["Previous Target Marker"] = "上一个标记目标",
+    ["Next Enemy"] = "下一个敌人",
+    ["Previous Enemy"] = "上一个敌人",
+    ["Next Enemy Prioritizing Melee"] = "下一个敌人（近战优先）",
+    ["Previous Enemy Prioritizing Melee"] = "上一个敌人（近战优先）",
+    ["UnitXP SP3 Utilities"] = "UnitXP SP3 实用功能",
+    ["Raise Camera"] = "升高镜头",
+    ["Lower Camera"] = "降低镜头",
+    ["Left Camera"] = "镜头左移",
+    ["Right Camera"] = "镜头右移",
+    ["Reset Camera"] = "重置镜头",
+    ["Toggle Proper Nameplates Behavior"] = "切换姓名板遮挡模式",
+    ["Toggle Prioritize Target Nameplate"] = "切换优先显示目标姓名板",
+    ["Toggle Prioritize Marked Nameplate"] = "切换优先显示标记姓名板",
+    -- Tooltip & chat
+    ["UnitXP SP3 is running"] = "UnitXP SP3 正在运行",
+    -- UI labels
+    ["FPS Cap:"] = "帧率上限:",
+    ["Background:"] = "后台:",
+    ["Size:"] = "字号:",
+    ["Elevation:"] = "高度:",
+    ["Font:"] = "字体:",
+    ["Targeting functions could be accessed via Key Bindings Menu"] = "目标选择功能可在按键设置菜单中配置",
+    -- Buttons
+    ["Close"] = "关闭",
+    ["CamPitch Up"] = "镜头上仰",
+    ["CamPitch Down"] = "镜头下俯",
+    ["Left Player"] = "角色左移",
+    ["Right Player"] = "角色右移",
+    -- CheckButtons
+    ["Show Minimap Button"] = "显示小地图按钮",
+    ["Toggle visibility of the minimap button"] = "切换小地图按钮的显示",
+    ["Proper Nameplates Occlusion"] = "正确的姓名板遮挡",
+    ["Nameplates would also check camera's line of sight in addition to distance"] = "姓名板除距离判断外，还会检查镜头视线遮挡",
+    ["Prioritize Target Nameplate"] = "优先显示目标姓名板",
+    ["Other nameplates would disappear when a target is selected"] = "选中目标后，其他姓名板将被隐藏",
+    ["Need Proper Nameplates Occlusion to be also enabled"] = "需要同时启用「正确的姓名板遮挡」",
+    ["Prioritize Marked Nameplate"] = "优先显示标记姓名板",
+    ["Other nameplates would disappear when some nameplates are raid-marked"] = "存在团队标记目标时，其他姓名板将被隐藏",
+    ["Hide Healthy Nameplates"] = "隐藏满血姓名板",
+    ["Aside from prioritized nameplates, only those in-combat/damaged/PvP-flagged nameplates would be shown"] = "除优先显示的姓名板外，仅显示处于战斗/受伤/PvP 状态的姓名板",
+    ["Hide Critter Nameplates"] = "隐藏小动物姓名板",
+    ["Aside from prioritized nameplates, only those in-combat critters would have nameplates"] = "除优先显示的姓名板外，仅战斗中的小动物显示姓名板",
+    ["Show In-combat Nameplates Nearby"] = "显示附近战斗中的姓名板",
+    ["In-combat nameplates in small range would be shown regardless of occlusion"] = "近距离内战斗中的姓名板将无视遮挡显示",
+    ["Taskbar Notification"] = "任务栏闪烁提醒",
+    ["Flash operating system's taskbar icon when the game requires attention"] = "当游戏需要关注时闪烁操作系统任务栏图标",
+    ["When the game is in background/minimized"] = "适用于游戏处于后台或最小化时",
+    ["System Sound Notification"] = "系统提示音",
+    ["Play operating system's default sound when the game requires attention"] = "当游戏需要关注时播放操作系统默认提示音",
+    ["Perfect Screenshot"] = "高质量截图",
+    ["Generate PNG screenshot"] = "生成 PNG 格式截图",
+    ["In-game screenshots would be in larger PNG files instead of JPEG files"] = "游戏截图将保存为 PNG 文件，体积更大但更清晰",
+    ["Pin Camera Height"] = "固定镜头高度",
+    ["Camera would keep its height during shapeshifting"] = "变身/变形时保持镜头高度不变",
+    ["Disable Rain"] = "禁用降雨",
+    ["This would fix FPS-drop at the cost of losing raining particles"] = "可解决降雨时掉帧问题，代价是失去雨滴粒子效果",
+    ["Toggling the switch would influence the next weather event but not the current one"] = "本设置仅对下一次天气变化生效，不影响当前天气",
+    ["Anti-aliased Combat Text"] = "抗锯齿战斗文字",
+    ["Alternative style for floating combat text"] = "替代风格的浮动战斗文字",
+    ["It requires d3dx9_43.dll which is from DirectX End-User Runtimes"] = "需要 DirectX End-User Runtimes 中的 d3dx9_43.dll",
+    ["Hide EXP Text"] = "隐藏经验值提示",
+    ["Don't show that purple message when gaining experience point"] = "不再显示获得经验值时的紫色提示",
+    ["Some people don't like it..."] = "有些人不喜欢那条提示...",
+    -- EditBox tooltips
+    ["Adjust combat text font size"] = "调整战斗文字的字号",
+    ["Range from 10 to 99. Press Enter to confirm"] = "取值范围 10 到 99，按回车键确认",
+    ["Raise or lower combat text on enemies"] = "调整敌人头顶战斗文字的高度",
+    ["Range from 0 to 256. Press Enter to confirm"] = "取值范围 0 到 256，按回车键确认",
+    ["Change the font of combat text"] = "更改战斗文字的字体",
+    ["Input a font name in operating system. Press Enter to confirm"] = "输入操作系统已安装的字体名称，按回车键确认",
+    ["Limit frames-per-second to the specific value"] = "将每秒帧率限制到指定值",
+    ["Zero means no limit. Press Enter to confirm"] = "0 表示不限制，按回车键确认",
+    ["Limit background-frames-per-second to the specific value"] = "将后台帧率限制到指定值",
+    -- Print messages
+    ["UnitXP Service Pack 3 is loaded."] = "UnitXP Service Pack 3 已加载。",
+    [" It was built on %s."] = " 构建日期：%s。",
+    ["UnitXP Service Pack 3 didn't load properly."] = "UnitXP Service Pack 3 未能正确加载。",
+};
+
+local UnitXP_SP3_currentLocale = (GetLocale and UnitXP_SP3_locales[GetLocale()]) or nil;
+
+function UnitXP_SP3_L(key)
+    if UnitXP_SP3_currentLocale and UnitXP_SP3_currentLocale[key] then
+        return UnitXP_SP3_currentLocale[key];
+    end
+    return key;
+end
+
 local function UnitXP_SP3_Print(msg)
     if not DEFAULT_CHAT_FRAME then
         return;
@@ -14,27 +112,27 @@ local function UnitXP_SP3_Print(msg)
 end
 
 -- Bindings
-BINDING_HEADER_UNITXPSP3TARGETING = "UnitXP SP3 Targeting Functions";
-BINDING_NAME_UNITXPSP3NEARESTENEMY = "Nearest Enemy";
-BINDING_NAME_UNITXPSP3TARGETMOSTHP = "The enemy with most HP";
-BINDING_NAME_UNITXPSP3WORLDBOSS = "World Boss";
-BINDING_NAME_UNITXPSP3NEXTMARKER = "Next Target Marker";
-BINDING_NAME_UNITXPSP3PREVIOUSMARKER = "Previous Target Marker";
-BINDING_NAME_UNITXPSP3NEXTENEMY = "Next Enemy";
-BINDING_NAME_UNITXPSP3PREVIOUSENEMY = "Previous Enemy";
-BINDING_NAME_UNITXPSP3NEXTMELEE = "Next Enemy Prioritizing Melee";
-BINDING_NAME_UNITXPSP3PREVIOUSMELEE = "Previous Enemy Prioritizing Melee";
-BINDING_HEADER_UNITXPSP3UTILITIES = "UnitXP SP3 Utilities";
-BINDING_NAME_UNITXPSP3RAISECAMERA = "Raise Camera";
-BINDING_NAME_UNITXPSP3LOWERCAMERA = "Lower Camera";
-BINDING_NAME_UNITXPSP3LEFTCAMERA = "Left Camera";
-BINDING_NAME_UNITXPSP3RIGHTCAMERA = "Right Camera";
-BINDING_NAME_UNITXPSP3RESETCAMERA = "Reset Camera";
-BINDING_NAME_UNITXPSP3TOGGLEMODERNNAMEPLATEDISTANCE = "Toggle Proper Nameplates Behavior";
-BINDING_NAME_UNITXPSP3TOGGLEPRIORITIZETARGETNAMEPLATE = "Toggle Prioritize Target Nameplate";
-BINDING_NAME_UNITXPSP3TOGGLEPRIORITIZEMARKEDNAMEPLATE = "Toggle Prioritize Marked Nameplate";
+BINDING_HEADER_UNITXPSP3TARGETING = UnitXP_SP3_L("UnitXP SP3 Targeting Functions");
+BINDING_NAME_UNITXPSP3NEARESTENEMY = UnitXP_SP3_L("Nearest Enemy");
+BINDING_NAME_UNITXPSP3TARGETMOSTHP = UnitXP_SP3_L("The enemy with most HP");
+BINDING_NAME_UNITXPSP3WORLDBOSS = UnitXP_SP3_L("World Boss");
+BINDING_NAME_UNITXPSP3NEXTMARKER = UnitXP_SP3_L("Next Target Marker");
+BINDING_NAME_UNITXPSP3PREVIOUSMARKER = UnitXP_SP3_L("Previous Target Marker");
+BINDING_NAME_UNITXPSP3NEXTENEMY = UnitXP_SP3_L("Next Enemy");
+BINDING_NAME_UNITXPSP3PREVIOUSENEMY = UnitXP_SP3_L("Previous Enemy");
+BINDING_NAME_UNITXPSP3NEXTMELEE = UnitXP_SP3_L("Next Enemy Prioritizing Melee");
+BINDING_NAME_UNITXPSP3PREVIOUSMELEE = UnitXP_SP3_L("Previous Enemy Prioritizing Melee");
+BINDING_HEADER_UNITXPSP3UTILITIES = UnitXP_SP3_L("UnitXP SP3 Utilities");
+BINDING_NAME_UNITXPSP3RAISECAMERA = UnitXP_SP3_L("Raise Camera");
+BINDING_NAME_UNITXPSP3LOWERCAMERA = UnitXP_SP3_L("Lower Camera");
+BINDING_NAME_UNITXPSP3LEFTCAMERA = UnitXP_SP3_L("Left Camera");
+BINDING_NAME_UNITXPSP3RIGHTCAMERA = UnitXP_SP3_L("Right Camera");
+BINDING_NAME_UNITXPSP3RESETCAMERA = UnitXP_SP3_L("Reset Camera");
+BINDING_NAME_UNITXPSP3TOGGLEMODERNNAMEPLATEDISTANCE = UnitXP_SP3_L("Toggle Proper Nameplates Behavior");
+BINDING_NAME_UNITXPSP3TOGGLEPRIORITIZETARGETNAMEPLATE = UnitXP_SP3_L("Toggle Prioritize Target Nameplate");
+BINDING_NAME_UNITXPSP3TOGGLEPRIORITIZEMARKEDNAMEPLATE = UnitXP_SP3_L("Toggle Prioritize Marked Nameplate");
 
-local UNITXPSP3TOOLTIP = "UnitXP SP3 is running";
+local UNITXPSP3TOOLTIP = UnitXP_SP3_L("UnitXP SP3 is running");
 
 local libIcon = LibStub("LibDBIcon-1.0");
 local libData = LibStub("LibDataBroker-1.1");
@@ -43,6 +141,42 @@ local original_CombatText_AddMessage = nil;
 
 function UnitXP_SP3_OnLoad()
     xpsp3Frame:RegisterEvent("ADDON_LOADED");
+    UnitXP_SP3_localizeUI();
+end
+
+function UnitXP_SP3_localizeUI()
+    if not UnitXP_SP3_currentLocale then
+        return;
+    end
+
+    local function setFontString(name, key)
+        local f = getglobal(name);
+        if f then
+            f:SetText(UnitXP_SP3_L(key));
+        end
+    end
+    local function setButton(name, key)
+        local f = getglobal(name);
+        if f and f.SetText then
+            f:SetText(UnitXP_SP3_L(key));
+        end
+    end
+
+    setFontString("xpsp3_fontString_FPScap", "FPS Cap:");
+    setFontString("xpsp3_fontString_backgroundFPScap", "Background:");
+    setFontString("xpsp3_fontString_combatTextSP3_fontSize", "Size:");
+    setFontString("xpsp3_fontString_combatTextSP3_nameplateHeight", "Elevation:");
+    setFontString("xpsp3_fontString_combatTextSP3_fontName", "Font:");
+    setFontString("xpsp3_fontString_targetingHint", "Targeting functions could be accessed via Key Bindings Menu");
+
+    setButton("xpsp3_buttonCancel_close", "Close");
+    setButton("xpsp3_buttonCancel_resetCamera", "Reset Camera");
+    setButton("xpsp3_button_cameraHeight_raise", "Raise Camera");
+    setButton("xpsp3_button_cameraHeight_lower", "Lower Camera");
+    setButton("xpsp3_button_cameraPitch_up", "CamPitch Up");
+    setButton("xpsp3_button_cameraPitch_down", "CamPitch Down");
+    setButton("xpsp3_button_cameraHorizontalDisplacement_leftPlayer", "Left Player");
+    setButton("xpsp3_button_cameraHorizontalDisplacement_rightPlayer", "Right Player");
 end
 
 local function UnitXP_SP3_flashTaskbarIcon()
@@ -956,14 +1090,14 @@ function UnitXP_SP3_OnEvent(event)
             original_CombatText_AddMessage = CombatText_AddMessage;
             CombatText_AddMessage = UnitXP_SP3_detoured_CombatText_AddMessage;
 
-            local message = "UnitXP Service Pack 3 is loaded.";
+            local message = UnitXP_SP3_L("UnitXP Service Pack 3 is loaded.");
             local hasCOFFtimestamp, coffTimestamp = pcall(UnitXP, "version", "coffTimeDateStamp");
             if hasCOFFtimestamp then
-                message = message .. " It was built on " .. date("%d %b %Y", coffTimestamp) .. ".";
+                message = message .. string.format(UnitXP_SP3_L(" It was built on %s."), date("%d %b %Y", coffTimestamp));
             end
             UnitXP_SP3_Print(message);
         else
-            UnitXP_SP3_Print("UnitXP Service Pack 3 didn't load properly.");
+            UnitXP_SP3_Print(UnitXP_SP3_L("UnitXP Service Pack 3 didn't load properly."));
             return;
         end
 
@@ -979,7 +1113,7 @@ function UnitXP_SP3_OnEvent(event)
                     xpsp3Frame:Show();
                 end
             else
-                UnitXP_SP3_Print("UnitXP Service Pack 3 didn't load properly.");
+                UnitXP_SP3_Print(UnitXP_SP3_L("UnitXP Service Pack 3 didn't load properly."));
             end
         end
 
@@ -1006,7 +1140,7 @@ function UnitXP_SP3_OnEvent(event)
                         xpsp3Frame:Show();
                     end
                 else
-                    UnitXP_SP3_Print("UnitXP Service Pack 3 didn't load properly.");
+                    UnitXP_SP3_Print(UnitXP_SP3_L("UnitXP Service Pack 3 didn't load properly."));
                 end
             end,
             OnTooltipShow = function(tooltip)
